@@ -3,6 +3,9 @@ backend/server
 backend/server.log
 backend/backend.log
 backend/data/*.db
+backend/go/data/*.db
+backend/go/data/*.db-shm
+backend/go/data/*.db-wal
 backend/go/go.sum
 
 # Frontend
@@ -12,8 +15,17 @@ frontend/backend.log
 frontend/frontend.log
 frontend/server.log
 
+# Python
+backend/python/.venv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
 # Environment
 .env
+.env.local
+.env.production
 
 # Logs
 *.log

@@ -103,32 +103,26 @@ func CORS() gin.HandlerFunc {
 	}
 
 	// Default to localhost origins in development
+	// For production or custom network origins, set ALLOWED_ORIGINS environment variable
+	// Example: ALLOWED_ORIGINS=http://localhost:3000,http://example.com
 	if len(allowedOrigins) == 0 {
 		allowedOrigins = map[string]bool{
-			"http://localhost:3000":      true,
-			"http://localhost:3001":      true,
-			"http://localhost:3002":      true,
-			"http://localhost:3003":      true,
-			"http://localhost:3004":      true,
-			"http://localhost:5173":      true,
-			"http://localhost:5174":      true,
-			"http://127.0.0.1:3000":      true,
-			"http://127.0.0.1:3001":      true,
-			"http://127.0.0.1:3002":      true,
-			"http://127.0.0.1:3003":      true,
-			"http://127.0.0.1:3004":      true,
-			"http://127.0.0.1:5173":      true,
-			"http://127.0.0.1:5174":      true,
-			"http://192.168.31.192:3000": true,
-			"http://192.168.31.192:3001": true,
-			"http://192.168.31.192:3002": true,
-			"http://192.168.31.192:3003": true,
-			"http://192.168.31.192:3004": true,
-			"http://192.168.31.192:5173": true,
-			"http://192.168.31.192:5174": true,
-			"http://192.168.31.192:8889": true,
-			"http://localhost:8889":      true,
-			"http://127.0.0.1:8889":      true,
+			"http://localhost:3000": true,
+			"http://localhost:3001": true,
+			"http://localhost:3002": true,
+			"http://localhost:3003": true,
+			"http://localhost:3004": true,
+			"http://localhost:5173": true,
+			"http://localhost:5174": true,
+			"http://localhost:8889": true,
+			"http://127.0.0.1:3000": true,
+			"http://127.0.0.1:3001": true,
+			"http://127.0.0.1:3002": true,
+			"http://127.0.0.1:3003": true,
+			"http://127.0.0.1:3004": true,
+			"http://127.0.0.1:5173": true,
+			"http://127.0.0.1:5174": true,
+			"http://127.0.0.1:8889": true,
 		}
 	}
 

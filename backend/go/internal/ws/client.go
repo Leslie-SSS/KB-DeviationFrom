@@ -42,15 +42,16 @@ func getAllowedOrigins() map[string]bool {
 	}
 
 	// Default localhost origins for development
+	// For production or custom network origins, set ALLOWED_ORIGINS environment variable
+	// Example: ALLOWED_ORIGINS=http://localhost:3000,http://example.com
 	if len(allowedOrigins) == 0 {
 		allowedOrigins = map[string]bool{
-			"http://localhost:3000":     true,
-			"http://localhost:5173":     true,
-			"http://localhost:8080":     true,
-			"http://127.0.0.1:3000":     true,
-			"http://127.0.0.1:5173":     true,
-			"http://127.0.0.1:8080":     true,
-			"http://192.168.31.192:3000": true,
+			"http://localhost:3000": true,
+			"http://localhost:5173": true,
+			"http://localhost:8080": true,
+			"http://127.0.0.1:3000": true,
+			"http://127.0.0.1:5173": true,
+			"http://127.0.0.1:8080": true,
 		}
 	}
 

@@ -28,9 +28,11 @@ func (h *Handlers) HandleLogin(c *gin.Context) {
 	}
 
 	// Simple API key validation (use environment variable)
+	// IMPORTANT: Set API_KEY environment variable in production!
+	// Example: export API_KEY=your-secure-api-key-here
 	validAPIKey := os.Getenv("API_KEY")
 	if validAPIKey == "" {
-		validAPIKey = "dev-api-key-change-in-production"
+		validAPIKey = "your-secure-api-key-here-CHANGE-ME"
 	}
 
 	if req.APIKey != validAPIKey {
