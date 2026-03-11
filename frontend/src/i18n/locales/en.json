@@ -1,0 +1,229 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing...",
+    "error": {
+      "title": "Error",
+      "network": "Unable to fetch data. Please check your network connection."
+    }
+  },
+  "header": {
+    "subtitle": "Cryptocurrency Extreme Divergence Monitoring Center",
+    "liveData": "Live Data",
+    "coreAlgorithm": "Core Algorithm",
+    "features": {
+      "extremeCapture": {
+        "title": "Extreme Capture",
+        "description": "Precisely identify divergence signals in RSI overbought/oversold zones"
+      },
+      "dailyAnalysis": {
+        "title": "Daily Analysis",
+        "description": "Daily-level divergence signal detection"
+      },
+      "smartScoring": {
+        "title": "Smart Scoring",
+        "description": "Calculate signal scores based on divergence strength and position"
+      },
+      "realTimeMonitor": {
+        "title": "Real-time Monitor",
+        "description": "24/7 scanning of 200+ trading pairs"
+      }
+    },
+    "algorithms": {
+      "rsi": "RSI Divergence Detection",
+      "macd": "MACD Trend Confirmation",
+      "multiPeriod": "Multi-Period Resonance Analysis",
+      "scoring": "Intelligent Signal Scoring System"
+    }
+  },
+  "chart": {
+    "quadrantTitle": "Market Quadrant Overview",
+    "quadrantSubtitle": "RSI (X-axis) vs Signal Score (Y-axis) - Click scatter points for details",
+    "xAxis": "RSI Indicator",
+    "yAxis": "Signal Score",
+    "zones": {
+      "goldenLong": "Golden Long",
+      "goldenShort": "Golden Short",
+      "watchLong": "Watch Long",
+      "watchShort": "Watch Short",
+      "neutral": "Neutral"
+    },
+    "tooltip": {
+      "zone": "Zone",
+      "price": "Price"
+    },
+    "loading": "Loading quadrant data...",
+    "loadFailed": "Load Failed"
+  },
+  "drawer": {
+    "longSignal": "Long Signal",
+    "shortSignal": "Short Signal",
+    "signalScore": "Signal Score",
+    "currentPrice": "Current Price",
+    "volume24h": "24h Volume",
+    "volume": "Volume",
+    "divergenceStrength": "Divergence Strength",
+    "rsiZones": {
+      "oversold": "Oversold Zone",
+      "overbought": "Overbought Zone",
+      "normal": "Normal Zone"
+    },
+    "signalStrength": {
+      "strong": "Strong Signal",
+      "medium": "Medium Signal",
+      "weak": "Weak Signal"
+    },
+    "detectedAt": "Signal detected at {{time}}",
+    "chartTitle": "K-line Chart & Technical Indicators",
+    "dragHint": "Drag to view more",
+    "tradeOnBinance": "Trade {{symbol}} on Binance",
+    "disclaimer": "Disclaimer: This is for informational purposes only and does not constitute investment advice. Cryptocurrency trading involves high risk, please make decisions carefully."
+  },
+  "legend": {
+    "allScores": "All Scores",
+    "scoreMin": "Score >= {{value}}",
+    "showNeutral": "Show Neutral Zone",
+    "searchPlaceholder": "Search trading pair...",
+    "signals": "{{count}} signals",
+    "totalSignals": "Total: {{count}} signals",
+    "lastUpdate": "Last update: {{time}}"
+  },
+  "kline": {
+    "chartError": "Unable to load chart data",
+    "chartLoading": "Loading chart...",
+    "loadFailed": "Load Failed",
+    "candleChart": "Candlestick Chart",
+    "divergenceSignals": "Divergence Signals",
+    "bullishDivergence": "Bullish Divergence",
+    "bearishDivergence": "Bearish Divergence",
+    "noSignals": "No divergence signals",
+    "networkError": "Network error, please check your connection",
+    "noData": "No data available for this symbol",
+    "timeoutError": "Request timed out, please try again",
+    "rsiLabel": "RSI (14)",
+    "macdLabel": "MACD (12,26,9)",
+    "difLabel": "DIF",
+    "deaLabel": "DEA",
+    "rsiLevelLow": "30",
+    "rsiLevelHigh": "70"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "message": "An unexpected error occurred. Please refresh the page and try again."
+  },
+  "algorithm": {
+    "title": "Core Algorithm Documentation",
+    "subtitle": "Based on Wilder RSI and MACD classic technical analysis, combined with non-repainting Pivot detection and multi-dimensional divergence verification",
+    "formula": "Core Formula",
+    "parameters": "Parameters",
+    "rsi": {
+      "title": "RSI Relative Strength Index (Wilder's Smoothing)",
+      "formula": "RS = AvgGain / AvgLoss,  RSI = 100 - 100/(1+RS)",
+      "where": "AvgGain/AvgLoss using Wilder smoothing (period=14)",
+      "description": "Measures the speed and magnitude of price movements. Oversold < 30, Overbought > 70"
+    },
+    "macd": {
+      "title": "MACD Moving Average Convergence Divergence (12, 26, 9)",
+      "formula": "DIF = EMA(12) - EMA(26), DEA = EMA(DIF, 9), MACD = DIF - DEA",
+      "where": "EMA = Price_t * K + EMA_t-1 * (1-K), K = 2/(N+1)",
+      "description": "DIF is the fast line, DEA is the slow line, histogram determines momentum direction and strength"
+    },
+    "pivot": {
+      "title": "Non-repainting Pivot Detection (5-bar window)",
+      "formula": "Pivot = Close[i-2,i+2] extremum",
+      "where": "Window: left 2 + current + right 2, wait for right 2 candles to close for confirmation",
+      "description": "100% Non-repainting, accepts 2-bar lag to ensure signal reliability"
+    },
+    "bullish": {
+      "title": "Bullish Divergence Detection",
+      "formula": "Price_Low2 < Price_Low1 AND RSI_Low2 > RSI_Low1",
+      "where": "Price makes new low but RSI doesn't, and RSI origin point < 30",
+      "description": "Appears in oversold zone, indicates weakening downward momentum, signals potential reversal upward"
+    },
+    "bearish": {
+      "title": "Bearish Divergence Detection",
+      "formula": "Price_High2 > Price_High1 AND RSI_High2 < RSI_High1",
+      "where": "Price makes new high but RSI doesn't, and RSI origin point > 70",
+      "description": "Appears in overbought zone, indicates weakening upward momentum, signals potential reversal downward"
+    },
+    "scoring": {
+      "title": "Signal Scoring System",
+      "formula": "Score = W1*|RSI deviation| + W2*divergence strength + W3*MACD confirmation",
+      "where": "W are weight coefficients, combining multi-dimensional factors for signal reliability",
+      "description": "Score range [-100, +100], higher absolute value indicates stronger signal"
+    },
+    "tripleDivergence": {
+      "title": "Triple Divergence Verification Conditions",
+      "subtitle": "High reliability signals must meet all conditions",
+      "conditions": {
+        "condition1": "Condition 1",
+        "condition1Desc": "Price Falls Consecutively",
+        "condition1Formula": "P1 > P2 > P3 (three consecutive lows)",
+        "condition2": "Condition 2",
+        "condition2Desc": "Indicator Rises Consecutively",
+        "condition2Formula": "RSI1 < RSI2 < RSI3",
+        "condition3": "Condition 3",
+        "condition3Desc": "Momentum Convergence",
+        "condition3Formula": "Sum|MACD_Hist(Wave1)| > Sum|MACD_Hist(Wave2)| > Sum|MACD_Hist(Wave3)|",
+        "condition4": "Condition 4",
+        "condition4Desc": "Zero-axis Crossover",
+        "condition4Formula": "MACD_Histogram must cross zero axis between waves",
+        "condition5": "Condition 5",
+        "condition5Desc": "Extreme Zone Origin",
+        "condition5Formula": "RSI1 < 30 (bullish) or RSI1 > 70 (bearish)",
+        "condition6": "Condition 6",
+        "condition6Desc": "Dow Structure",
+        "condition6Formula": "During P1 to P3, rebound highs must not exceed pre-P1 highs"
+      }
+    },
+    "zoneRules": {
+      "title": "Quadrant Zone Classification Rules",
+      "goldenLong": {
+        "title": "Golden Long Zone",
+        "formula": "RSI < 30 and Score >= 80",
+        "description": "A+ Bullish Divergence, Strongly Bullish"
+      },
+      "goldenShort": {
+        "title": "Golden Short Zone",
+        "formula": "RSI > 70 and Score <= -80",
+        "description": "A+ Bearish Divergence, Strongly Bearish"
+      },
+      "watchLong": {
+        "title": "Watch Long Zone",
+        "formula": "RSI < 40 and Score >= 50",
+        "description": "Medium Long, Continue Watching"
+      },
+      "watchShort": {
+        "title": "Watch Short Zone",
+        "formula": "RSI > 60 and Score <= -50",
+        "description": "Medium Short, Continue Watching"
+      }
+    },
+    "disclaimer": "All signals on this page are for reference only and do not constitute investment advice. Cryptocurrency market is highly volatile, please invest rationally and bear your own risks."
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{{count}} minutes ago",
+    "hoursAgo": "{{count}} hours ago",
+    "daysAgo": "{{count}} days ago"
+  },
+  "zones": {
+    "goldenLong": "Golden Long",
+    "goldenShort": "Golden Short",
+    "watchLong": "Watch Long",
+    "watchShort": "Watch Short",
+    "neutral": "Neutral",
+    "goldenLongDesc": "RSI < 30 and Score >= 80, Triple Bullish Divergence, A+ Long",
+    "goldenShortDesc": "RSI > 70 and Score <= -80, Triple Bearish Divergence, A+ Short",
+    "watchLongDesc": "RSI < 40 and Score >= 50, B-grade Long Opportunity",
+    "watchShortDesc": "RSI > 60 and Score <= -50, B-grade Short Opportunity",
+    "neutralDesc": "No Clear Signal"
+  },
+  "language": {
+    "switch": "EN",
+    "switchTo": "中文",
+    "switchLabel": "Switch language"
+  }
+}

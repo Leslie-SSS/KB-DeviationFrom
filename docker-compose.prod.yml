@@ -1,0 +1,82 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+    image: ${REGISTRY:-}/kbdeviation-backend:${VERSION:-latest}
+    container_name: kbdeviation-backend
+    networks:
+      - global-network
+    environment:
+      - GOENV=production
+      - PORT=8080
+      - DB_PATH=/app/data/kbdeviation.db
+      - LOG_LEVEL=info
+      - BINANCE_API_KEY=${BINANCE_API_KEY}
+      - BINANCE_SECRET_KEY=${BINANCE_SECRET_KEY}
+      - BINANCE_PROXY_URL=${BINANCE_PROXY_URL:-}
+      - BINANCE_DATA_URL=https://data-api.binance.vision
+      - BINANCE_WS_URL=wss://fstream.binance.com/ws
+      - CACHE_TTL=300
+      - RATE_LIMIT_QPS=60
+    volumes:
+      - kbdeviation-data:/app/data
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 384M
+        reservations:
+          cpus: "0.25"
+          memory: 192M
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    labels:
+      - "prometheus.io/scrape=true"
+      - "prometheus.io/port=8080"
+      - "prometheus.io/path=/metrics"
+
+  frontend:
+    image: ${REGISTRY:-}/kbdeviation-frontend:${VERSION:-latest}
+    container_name: kbdeviation-frontend
+    networks:
+      - global-network
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  kbdeviation-data:
+    driver: local
+
+networks:
+  global-network:
+    external: true

@@ -1,0 +1,229 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "retry": "重试",
+    "refresh": "刷新数据",
+    "refreshing": "刷新中...",
+    "error": {
+      "title": "出错了",
+      "network": "无法获取数据，请检查网络连接"
+    }
+  },
+  "header": {
+    "subtitle": "全市场加密货币极值背离监控中枢",
+    "liveData": "实时数据",
+    "coreAlgorithm": "核心算法",
+    "features": {
+      "extremeCapture": {
+        "title": "极值捕捉",
+        "description": "精准识别RSI超买超卖区间的背离信号"
+      },
+      "dailyAnalysis": {
+        "title": "日线分析",
+        "description": "日线级别背离信号识别"
+      },
+      "smartScoring": {
+        "title": "智能评分",
+        "description": "综合背离强度与位置计算信号评分"
+      },
+      "realTimeMonitor": {
+        "title": "实时监控",
+        "description": "全天候扫描全市场200+交易对"
+      }
+    },
+    "algorithms": {
+      "rsi": "RSI背离检测",
+      "macd": "MACD趋势确认",
+      "multiPeriod": "多周期共振分析",
+      "scoring": "智能信号评分系统"
+    }
+  },
+  "chart": {
+    "quadrantTitle": "全市场象限图",
+    "quadrantSubtitle": "RSI (X轴) vs 信号评分 (Y轴) · 点击散点查看详情",
+    "xAxis": "RSI 指标",
+    "yAxis": "信号评分",
+    "zones": {
+      "goldenLong": "黄金做多",
+      "goldenShort": "黄金做空",
+      "watchLong": "观察做多",
+      "watchShort": "观察做空",
+      "neutral": "中性"
+    },
+    "tooltip": {
+      "zone": "区域",
+      "price": "价格"
+    },
+    "loading": "加载象限数据...",
+    "loadFailed": "加载失败"
+  },
+  "drawer": {
+    "longSignal": "做多信号",
+    "shortSignal": "做空信号",
+    "signalScore": "信号评分",
+    "currentPrice": "当前价格",
+    "volume24h": "24h 交易量",
+    "volume": "成交量",
+    "divergenceStrength": "背离强度",
+    "rsiZones": {
+      "oversold": "超卖区",
+      "overbought": "超买区",
+      "normal": "正常区间"
+    },
+    "signalStrength": {
+      "strong": "强信号",
+      "medium": "中等信号",
+      "weak": "弱信号"
+    },
+    "detectedAt": "信号检测于 {{time}}",
+    "chartTitle": "K线图表 & 技术指标",
+    "dragHint": "拖动查看更多",
+    "tradeOnBinance": "在币安交易 {{symbol}}",
+    "disclaimer": "免责声明：本页面仅供参考，不构成投资建议。加密货币交易存在高风险，请谨慎决策。"
+  },
+  "legend": {
+    "allScores": "全部评分",
+    "scoreMin": "评分 ≥ {{value}}",
+    "showNeutral": "显示中性区",
+    "searchPlaceholder": "搜索交易对...",
+    "signals": "{{count}} 个信号",
+    "totalSignals": "共 {{count}} 个信号",
+    "lastUpdate": "最后更新: {{time}}"
+  },
+  "kline": {
+    "chartError": "无法加载图表数据",
+    "chartLoading": "加载图表中...",
+    "loadFailed": "加载失败",
+    "candleChart": "K线图",
+    "divergenceSignals": "背离信号",
+    "bullishDivergence": "底背离",
+    "bearishDivergence": "顶背离",
+    "noSignals": "暂无背离信号",
+    "networkError": "网络错误，请检查网络连接",
+    "noData": "该交易对暂无数据",
+    "timeoutError": "请求超时，请重试",
+    "rsiLabel": "RSI (14)",
+    "macdLabel": "MACD (12,26,9)",
+    "difLabel": "DIF",
+    "deaLabel": "DEA",
+    "rsiLevelLow": "30",
+    "rsiLevelHigh": "70"
+  },
+  "errorBoundary": {
+    "title": "出错了",
+    "message": "发生了意外错误，请刷新页面重试"
+  },
+  "algorithm": {
+    "title": "核心算法说明",
+    "subtitle": "基于 Wilder RSI 与 MACD 的经典技术分析，结合无重绘 Pivot 检测与多维度背离验证",
+    "formula": "核心公式",
+    "parameters": "参数说明",
+    "rsi": {
+      "title": "RSI 相对强弱指数 (Wilder's Smoothing)",
+      "formula": "RS = AvgGain / AvgLoss,  RSI = 100 - 100/(1+RS)",
+      "where": "AvgGain/AvgLoss 使用 Wilder 平滑 (周期=14)",
+      "description": "衡量价格变动速度和幅度，超卖区 < 30，超买区 > 70"
+    },
+    "macd": {
+      "title": "MACD 指数平滑异同移动平均 (12, 26, 9)",
+      "formula": "DIF = EMA(12) - EMA(26), DEA = EMA(DIF, 9), MACD = DIF - DEA",
+      "where": "EMA = Priceₜ × K + EMAₜ₋₁ × (1-K), K = 2/(N+1)",
+      "description": "DIF为快线，DEA为慢线，柱状图判断动能方向和强度"
+    },
+    "pivot": {
+      "title": "无重绘 Pivot 检测 (5-bar 窗口)",
+      "formula": "Pivot = Close[i-2,i+2] 的极值点",
+      "where": "窗口: 左2 + 当前 + 右2，等待右侧2根K线收盘确认",
+      "description": "100% Non-repainting，接受2-bar滞后以确保信号可靠性"
+    },
+    "bullish": {
+      "title": "底背离检测 (Bullish Divergence)",
+      "formula": "Price_Low₂ < Price_Low₁ AND RSI_Low₂ > RSI_Low₁",
+      "where": "价格创新低但RSI未创新低，且RSI起源点 < 30",
+      "description": "出现在超卖区，表明下跌动能减弱，预示反转上涨"
+    },
+    "bearish": {
+      "title": "顶背离检测 (Bearish Divergence)",
+      "formula": "Price_High₂ > Price_High₁ AND RSI_High₂ < RSI_High₁",
+      "where": "价格创新高但RSI未创新高，且RSI起源点 > 70",
+      "description": "出现在超买区，表明上涨动能减弱，预示反转下跌"
+    },
+    "scoring": {
+      "title": "信号综合评分系统",
+      "formula": "Score = W₁×|RSI偏离| + W₂×背离强度 + W₃×MACD确认",
+      "where": "W 为权重系数，综合多维度因子计算信号可靠性",
+      "description": "评分范围 [-100, +100]，绝对值越大信号越强"
+    },
+    "tripleDivergence": {
+      "title": "三重背离验证条件",
+      "subtitle": "高可靠性信号需满足以下全部条件",
+      "conditions": {
+        "condition1": "条件1",
+        "condition1Desc": "价格连跌",
+        "condition1Formula": "P₁ > P₂ > P₃ (三个连续低点)",
+        "condition2": "条件2",
+        "condition2Desc": "指标连升",
+        "condition2Formula": "RSI₁ < RSI₂ < RSI₃",
+        "condition3": "条件3",
+        "condition3Desc": "动能收敛",
+        "condition3Formula": "Σ|MACD_Hist(Wave1)| > Σ|MACD_Hist(Wave2)| > Σ|MACD_Hist(Wave3)|",
+        "condition4": "条件4",
+        "condition4Desc": "零轴穿越",
+        "condition4Formula": "波段之间 MACD_Histogram 必须上穿零轴",
+        "condition5": "条件5",
+        "condition5Desc": "极值区起源",
+        "condition5Formula": "RSI₁ < 30 (底背离) 或 RSI₁ > 70 (顶背离)",
+        "condition6": "条件6",
+        "condition6Desc": "道氏结构",
+        "condition6Formula": "P₁ 到 P₃ 期间，反弹高点不得高于 P₁ 之前的高点"
+      }
+    },
+    "zoneRules": {
+      "title": "象限区域划分规则",
+      "goldenLong": {
+        "title": "黄金做多区",
+        "formula": "RSI < 30 且 Score ≥ 80",
+        "description": "A+ 底背离，强烈看涨"
+      },
+      "goldenShort": {
+        "title": "黄金做空区",
+        "formula": "RSI > 70 且 Score ≤ -80",
+        "description": "A+ 顶背离，强烈看跌"
+      },
+      "watchLong": {
+        "title": "观察做多区",
+        "formula": "RSI < 40 且 Score ≥ 50",
+        "description": "中等做多，持续观察"
+      },
+      "watchShort": {
+        "title": "观察做空区",
+        "formula": "RSI > 60 且 Score ≤ -50",
+        "description": "中等做空，持续观察"
+      }
+    },
+    "disclaimer": "本页面所有信号仅供参考，不构成投资建议。加密货币市场波动剧烈，请理性投资，风险自担。"
+  },
+  "time": {
+    "justNow": "刚刚",
+    "minutesAgo": "{{count}}分钟前",
+    "hoursAgo": "{{count}}小时前",
+    "daysAgo": "{{count}}天前"
+  },
+  "zones": {
+    "goldenLong": "黄金做多",
+    "goldenShort": "黄金做空",
+    "watchLong": "观察做多",
+    "watchShort": "观察做空",
+    "neutral": "中性",
+    "goldenLongDesc": "RSI < 30 且评分 >= 80，三重底背离，A+ 级做多",
+    "goldenShortDesc": "RSI > 70 且评分 <= -80，三重顶背离，A+ 级做空",
+    "watchLongDesc": "RSI < 40 且评分 >= 50，B 级做多机会",
+    "watchShortDesc": "RSI > 60 且评分 <= -50，B 级做空机会",
+    "neutralDesc": "暂无明显信号"
+  },
+  "language": {
+    "switch": "中文",
+    "switchTo": "EN",
+    "switchLabel": "切换语言"
+  }
+}
